@@ -6,3 +6,9 @@ create table customers(
     phone varchar(20),
     address varchar(255) 
 );
+
+create table categories(
+    category_id int primary key auto_increment,
+    category_name varchar(100) not null unique,
+    description varchar(255) 
+);
