@@ -34,11 +34,12 @@ CREATE TABLE inventory(
     FOREIGN KEY (product_id) REFERENCES products(product_id)
 );
 
-create table orders(
-    order_id int primary key auto_increment,
-    customer_id int not null,
-    order_date timestamp default current_timestamp,
-    status varchar(30) not null default 'Pending',
+CREATE TABLE orders(
+    order_id INT PRIMARY KEY AUTO_INCREMENT,
+    customer_id INT NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) NOT NULL DEFAULT 'Pending',
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
 
-    foreign key (customer_id) references customers(customer_id)
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
